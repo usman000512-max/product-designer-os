@@ -41,12 +41,15 @@ For a complete project, start at Phase 01. For an existing product, assess the c
 
 ## Repository map
 
+See [`FILE-INDEX.md`](FILE-INDEX.md) for the complete list of files.
+
 ```text
 product-designer-os/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
 ├── CHANGELOG.md
+├── RELEASE_NOTES.md
 ├── CONTRIBUTING.md
 ├── principles/
 ├── workflows/
@@ -54,6 +57,12 @@ product-designer-os/
 ├── checklists/
 └── examples/
 ```
+
+## Version 1.0.0
+
+The initial stable community edition includes the ten-phase method, principles, workflow guides, reusable templates, quality checklists and an illustrative SaaS example.
+
+Read the [Version 1.0.0 release notes](RELEASE_NOTES.md) for the release scope and getting-started guidance.
 
 ## What this is not
 
