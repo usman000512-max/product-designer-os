@@ -1,7 +1,9 @@
 # Changelog
 
-## 1.0.0 - Initial release
+## 1.0.0 - Initial stable release (2026-12-04)
 - Established the ten-phase Product Designer OS method.
-- Added human playbook and agent-compatible `SKILL.md`.
-- Added principles, workflows, templates, checklists and a worked SaaS example.
-- Defined evidence, quality gates and human accountability standards.
+- Added the human playbook and agent-compatible `SKILL.md`.
+- Added five principles documents and ten workflow guides.
+- Added reusable templates, quality checklists and an illustrative SaaS example.
+- Defined evidence standards, quality gates and human accountability.
+- Added versioned release notes and repository navigation.
