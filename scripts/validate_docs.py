@@ -36,7 +36,7 @@ def check_file_index():
 
 
 def check_local_links():
-    pattern = re.compile(r"!?\\[[^\\]]*\\]\\(([^)]+)\\)")
+    pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
     for md_file in ROOT.rglob("*.md"):
         if ".git" in md_file.parts:
             continue
