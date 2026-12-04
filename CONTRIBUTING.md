@@ -21,6 +21,16 @@ Thank you for helping improve Product Designer OS.
 5. Check that the change does not conflict with the working agreements.
 6. Add a changelog entry for meaningful changes.
 
+## Run validation locally
+
+Before opening a pull request, run:
+
+```bash
+python scripts/validate_docs.py
+```
+
+The same documentation checks run in GitHub Actions for pull requests and pushes to `main`. Also review the rendered Markdown on GitHub because automated checks cannot judge clarity, factual accuracy, accessibility quality or whether examples fit a real product context.
+
 ## Suggested pull request format
 
 - **Problem:** What is unclear or missing?
