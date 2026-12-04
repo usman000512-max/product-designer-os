@@ -1,10 +1,15 @@
 # File Index
 
+Complete repository file list. Keep this index updated whenever files are added, moved or removed.
+
 - `.gitignore`
+- `.github/workflows/validate-docs.yml`
 - `CHANGELOG.md`
 - `CONTRIBUTING.md`
+- `FILE-INDEX.md`
 - `LICENSE`
 - `README.md`
+- `RELEASE_NOTES.md`
 - `SKILL.md`
 - `checklists/accessibility-checklist.md`
 - `checklists/launch-readiness.md`
@@ -19,6 +24,7 @@
 - `principles/human-centered-design.md`
 - `principles/working-agreements.md`
 - `principles/writing-standards.md`
+- `scripts/validate_docs.py`
 - `templates/competitor-analysis.md`
 - `templates/design-decision-record.md`
 - `templates/design-handoff.md`
