@@ -25,7 +25,9 @@ def tracked_files():
 def check_file_index():
     index_path = ROOT / "FILE-INDEX.md"
     content = index_path.read_text(encoding="utf-8")
-    listed = set(re.findall(r"^- \\x60([^\\x60]+)\\x60$", content, re.MULTILINE))
+    tick = chr(96)
+    pattern = re.compile(r"^- " + re.escape(tick) + r"([^" + re.escape(tick) + r"]+)" + re.escape(tick) + r"$", re.MULTILINE)
+    listed = set(pattern.findall(content))
     actual = tracked_files()
     for path in sorted(actual - listed):
         fail(f"FILE-INDEX.md is missing: {path}")
@@ -44,8 +46,7 @@ def check_local_links():
             parsed = urlsplit(target)
             if parsed.scheme or target.startswith("//") or not parsed.path:
                 continue
-            relative = unquote(parsed.path)
-            resolved = (md_file.parent / relative).resolve()
+            resolved = (md_file.parent / unquote(parsed.path)).resolve()
             if not resolved.exists():
                 fail(f"{md_file.relative_to(ROOT)} has broken link: {target}")
 
@@ -57,7 +58,7 @@ def check_markdown_tables():
             next_line = lines[number]
             if not (line.lstrip().startswith("|") and next_line.lstrip().startswith("|")):
                 continue
-            if not re.match(r"^\\s*\\|?\\s*:?-{3,}", next_line):
+            if not re.match(r"^\s*\|?\s*:?-{3,}", next_line):
                 continue
             header_cells = len(line.strip().strip("|").split("|"))
             separator_cells = len(next_line.strip().strip("|").split("|"))
@@ -70,7 +71,7 @@ def check_markdown_tables():
 
 def check_skill_frontmatter():
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-    if not skill.startswith("---\\n"):
+    if not skill.startswith("---\n"):
         fail("SKILL.md must start with YAML frontmatter")
         return
     parts = skill.split("---", 2)
@@ -79,7 +80,7 @@ def check_skill_frontmatter():
         return
     frontmatter = parts[1]
     for key in ("name:", "description:"):
-        if not re.search(rf"^\\s*{re.escape(key)}\\s*\\S", frontmatter, re.MULTILINE):
+        if not re.search(rf"^\s*{re.escape(key)}\s*\S", frontmatter, re.MULTILINE):
             fail(f"SKILL.md frontmatter is missing a non-empty {key[:-1]}")
 
 
