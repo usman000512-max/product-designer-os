@@ -58,6 +58,16 @@ product-designer-os/
 └── examples/
 ```
 
+## Validate documentation
+
+Run the repository's dependency-free documentation checks locally:
+
+```bash
+python scripts/validate_docs.py
+```
+
+The same checks run automatically on pushes and pull requests targeting `main` through GitHub Actions. They verify the file index, local Markdown links, Markdown table column counts, `SKILL.md` frontmatter and the ten workflow phase files.
+
 ## Version 1.0.0
 
 The initial stable community edition includes the ten-phase method, principles, workflow guides, reusable templates, quality checklists and an illustrative SaaS example.
